@@ -5,7 +5,7 @@ Summary:       GNU Emacs text editor
 Name:          emacs
 Epoch:         1
 Version:       26.1
-Release:       15%{?dist}.4
+Release:       15%{?dist}.5
 License:       GPLv3+ and CC0-1.0
 URL:           http://www.gnu.org/software/emacs/
 Group:         Applications/Editors
@@ -39,6 +39,7 @@ Patch13:       emacs-CVE-2024-53920.patch
 Patch14:       emacs-CVE-2026-77219.patch
 Patch15:       emacs-CVE-2026-79992.patch
 Patch16:       emacs-CVE-2026-96442.patch
+Patch17:       emacs-CVE-2026-108976.patch
 
 BuildRequires: atk-devel
 BuildRequires: cairo-devel
@@ -206,6 +207,7 @@ packages that add functionality to Emacs.
 %patch14 -p1 -b .CVE-2026-77219
 %patch15 -p1 -b .CVE-2026-79992
 %patch16 -p1 -b .CVE-2026-96442
+%patch17 -p1 -b .CVE-2026-108976
 autoconf
 
 # We prefer our emacs.desktop file
@@ -492,6 +494,10 @@ fi
 %dir %{_datadir}/emacs/site-lisp/site-start.d
 
 %changelog
+* Fri Nov 20 2026 Jacek Migacz <jmigacz@redhat.com> - 1:26.1-15.5
+- Strengthen TRAMP user and host name validation (CVE-2026-108976)
+- Resolves: RHEL-282401
+
 * Wed Oct 21 2026 Jacek Migacz <jmigacz@redhat.com> - 1:26.1-15.4
 - Add missing untrusted-content variable definition (fixes CVE-2026-96442)
 - Related: RHEL-265099
