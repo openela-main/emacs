@@ -5,7 +5,7 @@ Summary:       GNU Emacs text editor
 Name:          emacs
 Epoch:         1
 Version:       27.2
-Release:       18%{?dist}.1
+Release:       18%{?dist}.2
 License:       GPLv3+ and CC0-1.0
 URL:           http://www.gnu.org/software/emacs/
 Source0:       https://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.xz
@@ -46,6 +46,7 @@ Patch18:       emacs-nsm-should-check.patch
 Patch19:       emacs-tests-for-tetris.patch
 Patch20:       emacs-untrusted-content.patch
 Patch21:       emacs-CVE-2026-96442.patch
+Patch22:       emacs-CVE-2026-108976.patch
 
 BuildRequires: gcc
 BuildRequires: atk-devel
@@ -226,6 +227,7 @@ Development header files for Emacs.
 %patch -P 19 -p1 -b .tests-for-tetris
 %patch -P 20 -p1 -b .untrusted-content
 %patch -P 21 -p1 -b .CVE-2026-96442
+%patch -P 22 -p1 -b .CVE-2026-108976
 
 # Avoid trademark issues
 rm lisp/play/pong.el lisp/play/pong.elc \
@@ -512,6 +514,9 @@ rm %{buildroot}%{_datadir}/icons/hicolor/scalable/mimetypes/emacs-document23.svg
 %{_includedir}/emacs-module.h
 
 %changelog
+* Fri Nov 13 2026 Jacek Migacz <jmigacz@redhat.com> - 1:27.2-18.el9_9.2
+- Strengthen Tramp user and host name validation (CVE-2026-108976)
+
 * Wed Nov 04 2026 Jacek Migacz <jmigacz@redhat.com> - 1:27.2-18.el9_9.1
 - Generalize trusted-content-p check to all Flymake backends (CVE-2026-96442)
 
